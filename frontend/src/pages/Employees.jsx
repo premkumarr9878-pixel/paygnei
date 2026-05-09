@@ -130,14 +130,14 @@ export default function Employees() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="form-group"><label className="form-label">Full Name *</label><input data-testid="emp-name-input" className="form-input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
-                <div className="form-group"><label className="form-label">Employee ID *</label><input className="form-input" value={form.emp_id} onChange={(e) => setForm({ ...form, emp_id: e.target.value })} /></div>
-                <div className="form-group"><label className="form-label">Role *</label><input className="form-input" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} /></div>
-                <div className="form-group"><label className="form-label">Department *</label><input className="form-input" value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })} /></div>
-                <div className="form-group"><label className="form-label">Email</label><input className="form-input" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
+                <div className="form-group"><label className="form-label">Employee ID *</label><input data-testid="emp-empid-input" className="form-input" value={form.emp_id} onChange={(e) => setForm({ ...form, emp_id: e.target.value })} /></div>
+                <div className="form-group"><label className="form-label">Role *</label><input data-testid="emp-role-input" className="form-input" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} /></div>
+                <div className="form-group"><label className="form-label">Department *</label><input data-testid="emp-dept-input" className="form-input" value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })} /></div>
+                <div className="form-group"><label className="form-label">Email</label><input data-testid="emp-email-input" className="form-input" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
                 <div className="form-group"><label className="form-label">Gross Salary (₹) *</label><input data-testid="emp-salary-input" className="form-input" type="number" value={form.salary} onChange={(e) => setForm({ ...form, salary: e.target.value })} /></div>
-                <div className="form-group"><label className="form-label">PAN</label><input className="form-input" value={form.pan} onChange={(e) => setForm({ ...form, pan: e.target.value })} /></div>
-                <div className="form-group"><label className="form-label">UAN</label><input className="form-input" value={form.uan} onChange={(e) => setForm({ ...form, uan: e.target.value })} /></div>
-                <div className="form-group full"><label className="form-label">Bank Account (last 4)</label><input className="form-input" value={form.bank} onChange={(e) => setForm({ ...form, bank: e.target.value })} /></div>
+                <div className="form-group"><label className="form-label">PAN</label><input data-testid="emp-pan-input" className="form-input" value={form.pan} onChange={(e) => setForm({ ...form, pan: e.target.value })} /></div>
+                <div className="form-group"><label className="form-label">UAN</label><input data-testid="emp-uan-input" className="form-input" value={form.uan} onChange={(e) => setForm({ ...form, uan: e.target.value })} /></div>
+                <div className="form-group full"><label className="form-label">Bank Account (last 4)</label><input data-testid="emp-bank-input" className="form-input" value={form.bank} onChange={(e) => setForm({ ...form, bank: e.target.value })} /></div>
               </div>
               <div style={{ display: 'flex', gap: 8, marginTop: 20 }}>
                 <button className="btn btn-surface" onClick={() => setShowAdd(false)}>Cancel</button>
