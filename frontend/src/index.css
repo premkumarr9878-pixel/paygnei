@@ -1,0 +1,4 @@
+/* Tailwind utilities only — design system lives in styles.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
