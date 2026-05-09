@@ -7,9 +7,14 @@ import { showToast, launchConfetti, fmt } from '../lib/utils';
 const API = process.env.REACT_APP_BACKEND_URL + '/api';
 
 const PLANS = [
-  { id: 'starter', name: 'Starter', price: 0, period: 'forever', features: ['Up to 10 employees','1 payslip template','PDF export','Basic reports'] },
-  { id: 'pro', name: 'Pro', price: 2999, period: 'per month', features: ['Up to 100 employees','All 4 premium templates','Bulk CSV / Excel upload','All 6 analytics reports','PDF + Excel + CSV exports','AI Payroll Assistant'], popular: true },
-  { id: 'enterprise', name: 'Enterprise', price: 9999, period: 'per month', features: ['Everything in Pro','Unlimited employees','Dedicated account manager','99.99% SLA uptime','On-premise deployment'] },
+  { id: 'starter', name: 'Free', price: 0, period: 'forever', cta: 'Get Started Free',
+    features: ['Up to 5 employees','Basic payroll generator','Simple dashboard','Employee management','Basic PDF export','Single payslip generation'] },
+  { id: 'pro', name: 'Pro', price: 199, period: 'per month', cta: 'Upgrade to Pro', popular: true,
+    features: ['Up to 50 employees','Premium payslip templates','Watermark removed','QR + UPI payment support','Password-protected payslips','Custom branding & logo','Excel + PDF exports','Payslip approval workflow','Dark / Light mode','AI payslip insights','Multi-group & ZIP exports'] },
+  { id: 'business', name: 'Business', price: 599, period: 'per month', cta: 'Get Business',
+    features: ['Unlimited employees','Bulk upload validation','Smart words & duplicate detection','AI report summaries','Bulk payroll generation','ZIP exports (Group / Batch)','Downloadable error reports','Advanced analytics','Payroll activity timeline','Multi-workspace & API access'] },
+  { id: 'enterprise', name: 'Enterprise', price: 999, period: 'per month', cta: 'Contact Sales',
+    features: ['Multi-workspace support','Team collaboration & roles','Admin roles & permissions','Audit logs','API access','Payroll forecasting','Employee activity logs','Dedicated support','Advanced reporting','Organization controls'] },
 ];
 
 function loadRazorpay() {
@@ -84,14 +89,14 @@ export default function Billing() {
     <div className="page" data-testid="billing-page">
       <div className="page-header"><div className="page-title">Billing & Plans</div><div className="page-sub">Current plan: <span className="badge badge-blue">{(profile?.plan || 'starter').toUpperCase()}</span></div></div>
 
-      <div className="pricing-grid">
+      <div className="pricing-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
         {PLANS.map(p => {
           const current = p.id === profile?.plan;
           return (
             <div key={p.id} className={`pricing-card ${p.popular ? 'featured' : ''}`} data-testid={`plan-${p.id}`}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
                 <div className="pricing-name" style={{ marginBottom: 0 }}>{p.name}</div>
-                {p.popular && <span className="badge badge-blue">Most Popular</span>}
+                {p.popular && <span className="badge badge-blue">⭐ Featured</span>}
                 {current && <span className="badge badge-green">Active</span>}
               </div>
               <div className="pricing-price">{p.price ? fmt(p.price) : 'Free'}</div>
@@ -106,7 +111,7 @@ export default function Billing() {
                   onClick={() => upgrade(p.id)}
                   data-testid={`upgrade-${p.id}-btn`}
                 >
-                  {busy === p.id ? <span className="spinner"></span> : current ? '✓ Current Plan' : `Upgrade to ${p.name}`}
+                  {busy === p.id ? <span className="spinner"></span> : current ? '✓ Current Plan' : p.cta}
                 </button>
               </div>
             </div>

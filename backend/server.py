@@ -8,6 +8,7 @@ from pathlib import Path
 load_dotenv(Path(__file__).parent / ".env")
 
 import os
+import uuid
 import hmac
 import hashlib
 import logging
@@ -21,20 +22,19 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, EmailStr
 from supabase import create_client, Client
-from openai import OpenAI
+from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 # ── Env ─────────────────────────────────────────────────────────────
 SUPABASE_URL              = os.environ["SUPABASE_URL"]
 SUPABASE_SERVICE_ROLE_KEY = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
 RAZORPAY_KEY_ID           = os.environ["RAZORPAY_KEY_ID"]
 RAZORPAY_KEY_SECRET       = os.environ["RAZORPAY_KEY_SECRET"]
-DEEPSEEK_API_KEY          = os.environ["DEEPSEEK_API_KEY"]
+EMERGENT_LLM_KEY          = os.environ["EMERGENT_LLM_KEY"]
 RESEND_API_KEY            = os.environ["RESEND_API_KEY"]
 
 # ── Clients ─────────────────────────────────────────────────────────
 supabase_admin: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
 razorpay_client = razorpay.Client(auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET))
-deepseek = OpenAI(api_key=DEEPSEEK_API_KEY, base_url="https://api.deepseek.com")
 
 # ── App ─────────────────────────────────────────────────────────────
 app = FastAPI(title="PayGenie API")
@@ -43,8 +43,9 @@ api = APIRouter(prefix="/api")
 # ── Plans ───────────────────────────────────────────────────────────
 PLANS = {
     "starter":    {"amount": 0,       "label": "Starter"},
-    "pro":        {"amount": 299900,  "label": "Pro"},          # ₹2999 in paise
-    "enterprise": {"amount": 999900,  "label": "Enterprise"},   # ₹9999 in paise
+    "pro":        {"amount": 19900,   "label": "Pro"},          # ₹199 in paise
+    "business":   {"amount": 59900,   "label": "Business"},     # ₹599 in paise
+    "enterprise": {"amount": 99900,   "label": "Enterprise"},   # ₹999 in paise
 }
 
 # ════════════════════════════════════════════════════════════════════
@@ -163,21 +164,33 @@ If user asks about their data, use the JSON context provided."""
 
 @api.post("/ai/chat")
 async def ai_chat(req: ChatReq):
-    msgs = [{"role": "system", "content": SYS_PROMPT}]
+    if not req.messages:
+        raise HTTPException(400, "No messages provided")
+
+    # Build a system prompt with optional user context + prior conversation
+    sys = SYS_PROMPT
     if req.context:
-        msgs.append({"role": "system", "content": f"User context (JSON): {req.context}"})
-    msgs.extend([m.model_dump() for m in req.messages])
+        sys += f"\n\nUser context (JSON): {req.context}"
+    prior = req.messages[:-1]
+    if prior:
+        history = "\n".join(f"{m.role.upper()}: {m.content}" for m in prior)
+        sys += f"\n\nPrior conversation:\n{history}"
+
+    last = req.messages[-1]
+    if last.role != "user":
+        raise HTTPException(400, "Last message must be from user")
 
     try:
-        resp = deepseek.chat.completions.create(
-            model="deepseek-chat",
-            messages=msgs,
-            temperature=0.5,
-            max_tokens=400,
-        )
-        return {"reply": resp.choices[0].message.content}
+        chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=str(uuid.uuid4()),
+            system_message=sys,
+        ).with_model("anthropic", "claude-sonnet-4-5-20250929")
+
+        reply = await chat.send_message(UserMessage(text=last.content))
+        return {"reply": str(reply)}
     except Exception as e:
-        logging.error(f"deepseek error: {e}")
+        logging.error(f"LLM chat error: {e}")
         raise HTTPException(500, f"AI chat failed: {str(e)}")
 
 

@@ -112,43 +112,61 @@ export default function Landing() {
           <div className="ln-section-label">Pricing</div>
           <h2>Simple, transparent pricing</h2>
           <p className="ln-section-sub">No hidden charges. Start free, scale when ready.</p>
-          <div className="pricing-grid">
+          <div className="pricing-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
             <div className="pricing-card">
-              <div className="pricing-name">Starter</div>
+              <div className="pricing-name">Free</div>
               <div className="pricing-price">Free</div>
-              <div className="pricing-period">Forever, up to 10 employees</div>
+              <div className="pricing-period">Forever, up to 5 employees</div>
               <hr className="pricing-divider" />
-              <div className="pricing-feat">Up to 10 employees</div>
-              <div className="pricing-feat">1 payslip template</div>
-              <div className="pricing-feat">PDF export</div>
-              <div className="pricing-feat">Basic reports</div>
+              <div className="pricing-feat">Up to 5 employees</div>
+              <div className="pricing-feat">Basic payroll generator</div>
+              <div className="pricing-feat">Simple dashboard</div>
+              <div className="pricing-feat">Basic PDF export</div>
+              <div className="pricing-feat">Single payslip generation</div>
               <div style={{ marginTop: 24 }}><button data-testid="pricing-starter-btn" className="btn btn-surface btn-lg" style={{ width: '100%' }} onClick={() => setAuth('register')}>Get Started Free</button></div>
             </div>
             <div className="pricing-card featured">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
                 <div className="pricing-name" style={{ marginBottom: 0 }}>Pro</div>
-                <span className="badge badge-blue">Most Popular</span>
+                <span className="badge badge-blue">⭐ Featured</span>
               </div>
-              <div className="pricing-price">₹2,999</div>
-              <div className="pricing-period">per month · billed monthly</div>
+              <div className="pricing-price">₹199</div>
+              <div className="pricing-period">per month</div>
               <hr className="pricing-divider" />
-              <div className="pricing-feat">Up to 100 employees</div>
-              <div className="pricing-feat">All 4 premium templates</div>
-              <div className="pricing-feat">Bulk CSV / Excel upload</div>
-              <div className="pricing-feat">All 6 analytics reports</div>
-              <div className="pricing-feat">PDF + Excel + CSV exports</div>
-              <div className="pricing-feat">AI Payroll Assistant</div>
-              <div style={{ marginTop: 24 }}><button data-testid="pricing-pro-btn" className="btn btn-primary btn-lg" style={{ width: '100%' }} onClick={() => setAuth('register')}>Start Pro Trial</button></div>
+              <div className="pricing-feat">Up to 50 employees</div>
+              <div className="pricing-feat">Premium payslip templates</div>
+              <div className="pricing-feat">Watermark removed</div>
+              <div className="pricing-feat">QR + UPI payment support</div>
+              <div className="pricing-feat">Custom branding & logo</div>
+              <div className="pricing-feat">Excel + PDF exports</div>
+              <div className="pricing-feat">AI payslip insights</div>
+              <div style={{ marginTop: 24 }}><button data-testid="pricing-pro-btn" className="btn btn-primary btn-lg" style={{ width: '100%' }} onClick={() => setAuth('register')}>Upgrade to Pro</button></div>
+            </div>
+            <div className="pricing-card">
+              <div className="pricing-name">Business</div>
+              <div className="pricing-price">₹599</div>
+              <div className="pricing-period">per month · unlimited</div>
+              <hr className="pricing-divider" />
+              <div className="pricing-feat">Unlimited employees</div>
+              <div className="pricing-feat">Bulk upload validation</div>
+              <div className="pricing-feat">AI report summaries</div>
+              <div className="pricing-feat">Bulk payroll generation</div>
+              <div className="pricing-feat">ZIP exports (Group / Batch)</div>
+              <div className="pricing-feat">Advanced analytics</div>
+              <div className="pricing-feat">Multi-workspace & API access</div>
+              <div style={{ marginTop: 24 }}><button data-testid="pricing-business-btn" className="btn btn-surface btn-lg" style={{ width: '100%' }} onClick={() => setAuth('register')}>Get Business</button></div>
             </div>
             <div className="pricing-card">
               <div className="pricing-name">Enterprise</div>
-              <div className="pricing-price">₹9,999</div>
-              <div className="pricing-period">per month · unlimited</div>
+              <div className="pricing-price">₹999</div>
+              <div className="pricing-period">per month · multi-workspace</div>
               <hr className="pricing-divider" />
-              <div className="pricing-feat">Everything in Pro</div>
-              <div className="pricing-feat">Unlimited employees</div>
-              <div className="pricing-feat">Dedicated account manager</div>
-              <div className="pricing-feat">99.99% SLA uptime</div>
+              <div className="pricing-feat">Multi-workspace support</div>
+              <div className="pricing-feat">Team collaboration & roles</div>
+              <div className="pricing-feat">Admin roles & permissions</div>
+              <div className="pricing-feat">Audit logs · API access</div>
+              <div className="pricing-feat">Payroll forecasting</div>
+              <div className="pricing-feat">Dedicated support</div>
               <div style={{ marginTop: 24 }}><button data-testid="pricing-ent-btn" className="btn btn-surface btn-lg" style={{ width: '100%' }} onClick={() => setAuth('register')}>Contact Sales</button></div>
             </div>
           </div>

@@ -35,9 +35,10 @@ export function calcHike(currentSalary, hikePercent) {
 }
 
 export const PLAN_LIMITS = {
-  starter:    { employees: 10,        bulkUpload: false, aiChat: false, templates: ['corporate'] },
-  pro:        { employees: 100,       bulkUpload: true,  aiChat: true,  templates: ['corporate','minimal','glass','enterprise'] },
-  enterprise: { employees: Infinity,  bulkUpload: true,  aiChat: true,  templates: ['corporate','minimal','glass','enterprise'] },
+  starter:    { employees: 5,         bulkUpload: false, aiChat: false, watermark: true,  templates: ['corporate'] },
+  pro:        { employees: 50,        bulkUpload: false, aiChat: true,  watermark: false, templates: ['corporate','minimal','glass','enterprise'] },
+  business:   { employees: Infinity,  bulkUpload: true,  aiChat: true,  watermark: false, templates: ['corporate','minimal','glass','enterprise'] },
+  enterprise: { employees: Infinity,  bulkUpload: true,  aiChat: true,  watermark: false, templates: ['corporate','minimal','glass','enterprise'] },
 };
 
 export function canAccess(plan, feature) {
